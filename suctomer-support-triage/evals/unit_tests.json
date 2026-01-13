@@ -1,0 +1,19 @@
+[
+    {
+        "id": "unit_refund",
+        "input": "Order #8821 was charged twice. Please refund.",
+        "expect": {
+            "intent": "refund",
+            "action": "open_ticket",
+            "team": "billing"
+        }
+    },
+    {
+        "id": "unit_feature",
+        "input": "Can you add SSO support?",
+        "expect": {
+            "intent": "feature_request",
+            "action": "route_to_product"
+        }
+    }
+]

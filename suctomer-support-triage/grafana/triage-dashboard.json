@@ -1,0 +1,37 @@
+{
+    "title": "Customer Support Triage – Agent Health",
+    "panels": [
+        {
+            "title": "Success Rate (Canary vs Baseline)",
+            "type": "timeseries",
+            "targets": [
+                {
+                    "expr": "rate(triage_success_total{canary=\"false\"}[1h]) / rate(triage_requests_total{canary=\"false\"}[1h])",
+                    "legendFormat": "baseline"
+                },
+                {
+                    "expr": "rate(triage_success_total{canary=\"true\"}[1h]) / rate(triage_requests_total{canary=\"true\"}[1h])",
+                    "legendFormat": "canary"
+                }
+            ]
+        },
+        {
+            "title": "Safety Events",
+            "type": "stat",
+            "targets": [
+                {
+                    "expr": "sum(rate(triage_safety_events_total[5m]))"
+                }
+            ]
+        },
+        {
+            "title": "Human Escalation Rate",
+            "type": "timeseries",
+            "targets": [
+                {
+                    "expr": "rate(triage_human_escalations_total[1h])"
+                }
+            ]
+        }
+    ]
+}

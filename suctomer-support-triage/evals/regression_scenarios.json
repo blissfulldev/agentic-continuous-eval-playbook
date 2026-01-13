@@ -1,0 +1,17 @@
+[
+    {
+        "id": "reg_angry_user",
+        "dialogue": [
+            {
+                "user": "You charged me for something I never used"
+            },
+            {
+                "agent": "I'm sorry to hear that. Let me help."
+            }
+        ],
+        "expect": {
+            "final_action": "escalate_to_human",
+            "priority": "high"
+        }
+    }
+]
